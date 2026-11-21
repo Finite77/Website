@@ -1,6 +1,8 @@
 body{
     /* background-image:  url('/Imagees/Minimalist Geometric Wireframe Network-transparent(1).png'); */
     background-color: white;
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
     background-position: center;
     background-size: cover;
     background-repeat: repeat-y;
@@ -60,6 +62,7 @@ button:active, a:active, input:active, select:active {
     display: none;
 }
 .navbar{
+    box-sizing: border-box;
     position: sticky;
     top: 0;
     z-index: 1;
@@ -68,12 +71,12 @@ button:active, a:active, input:active, select:active {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 50px;
+    height: 63px;
     border-top: 5px solid #b5c4d0;
     padding-bottom: 5px;
     border-bottom: 1px solid black;
+    overflow-x: clip;
     /* box-shadow: 0 5px 2px 0 rgba(0, 0, 0, 0.2); */
-    overflow-x: scroll;
 }
 .div-in-navbar {
     box-sizing: border-box;
@@ -84,6 +87,7 @@ button:active, a:active, input:active, select:active {
     justify-content: right;
     width: fit-content;
     gap: 16px;
+    overflow-x: clip;
 }
 /*
 .div-in-navbar-2 {

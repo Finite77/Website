@@ -9,7 +9,7 @@ body {
 
 .mainPage {
     position: relative;
-    background-image: url("/Imagees/blank.jpg");
+    background-image: url("/Imagees/mainImage.jpg");
     background-size: cover;
     display: flex;
     justify-content: center;
@@ -60,6 +60,8 @@ body {
     position: relative;
     margin-top: 20px;
     border-radius: 20px;
+    height: 300px;
+    object-fit: cover;
     width: 90%;
     border: 1px solid black;
     margin-bottom: 10px;

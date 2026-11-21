@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            
+            <link rel="stylesheet" href="/CSS/centralStyle.css">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="/CSS/about.css">
+            
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            <script defer src="/JS/supabase.js"></script>
+            <script defer src="/JS/checkLogin.js"></script>
+            <script defer src="/JS/navbar.js"></script>
+            <script defer src="/JS/script.js"></script>
+
+        </head>
+        <body>
+            <div class="hidden1 menu-container"></div>
+            <nav class="navbar" aria-label="Primary navigation">
+                <div class="div-in-navbar">
+                    <h1 id="pageTitle"><b>TIMICITY </b></h1>
+                    <select id="ProductSelector" aria-label="Select a product">
+                        <option value="" selected disabled>Our products</option>
+                        
+                        <option value="/VrMachine.html">VR Machines</option>
+                        <option value="/massageMachine.html">Massage Machines</option>
+                    </select>
+                    <!-- <input id="searchBar" type="text" placeholder="⌕ Search..."> -->
+                </div>
+                <!-- <div class="div-in-navbar-2">    
+                </div> -->
+            </nav>
+            <div id ='contactUs'>
+                <h2>Contact us:</h2>
+                <p><strong>Phone: </strong>XXXXXXXXXXX</p>
+                <p><strong>EMAIL: </strong>XXXXXX@XXXXX.co.uk</p>
+            </div>
+        </body>
+    </html>
