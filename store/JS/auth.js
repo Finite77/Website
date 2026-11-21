@@ -15,14 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
         email: email,
         password: password,
         options: {
-        emailRedirectTo: 'http://127.0.0.1:5500/productslanding.html',
+        emailRedirectTo: 'http://timicity.co.uk/productslanding.html',
         },  
     })
 
     document.getElementById('feedbackBox').textContent = '';
     console.log(data);
     if(data.user) {
-        document.getElementById('feedbackBox').textContent = 'i h8 my life but nevertheless you already signed up before so go login'
+        document.getElementById('feedbackBox').textContent = 'You already signed up before - login!'
         setTimeout(() => {
             window.location.href = '/login.html';
         }, 4000)
