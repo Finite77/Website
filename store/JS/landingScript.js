@@ -81,6 +81,8 @@ async function loadProducts(selectors = selectedProducts) {
     if (error) {
         console.error(error);
         return;
+    } else if (!data || data.length === 0) {
+        console.error("No products found.");
     }
 
     productCont.innerHTML = '';

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Order confirmed</title>
+	<style>
+		:root {
+			color-scheme: light;
+			font-family: Arial, Helvetica, sans-serif;
+			color: #202820;
+			background: #f6f8f5;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-height: 100vh;
+			margin: 0;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+		}
+
+		main {
+			width: min(100%, 620px);
+			padding: clamp(32px, 7vw, 64px);
+			text-align: center;
+			background: #fff;
+			border: 1px solid #e6ebe4;
+			border-radius: 16px;
+			box-shadow: 0 12px 36px rgb(34 54 34 / 7%);
+		}
+
+		.checkmark {
+			width: 58px;
+			height: 58px;
+			display: grid;
+			place-items: center;
+			margin: 0 auto 22px;
+			border-radius: 50%;
+			background: #e8f3e8;
+			color: #347542;
+			font-size: 30px;
+			font-weight: 700;
+		}
+
+		h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 38px); }
+		p { margin: 0; color: #657065; line-height: 1.6; }
+
+		.order-label {
+			margin: 32px 0 10px;
+			color: #657065;
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+		}
+
+		#order-id {
+			display: block;
+			overflow-wrap: anywhere;
+			color: #273b2a;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: clamp(22px, 5vw, 32px);
+			font-weight: 700;
+			line-height: 1.35;
+		}
+
+		nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+		.button {
+			min-width: 150px;
+			padding: 13px 20px;
+			border: 1px solid #347542;
+			border-radius: 8px;
+			background: #347542;
+			color: #fff;
+			font: inherit;
+			font-weight: 700;
+			text-decoration: none;
+			transition: background-color .15s ease;
+		}
+		.button:hover { background: #285d34; }
+		.button.secondary { background: #fff; color: #347542; }
+		.button.secondary:hover { background: #f1f7f1; }
+		.button:focus-visible { outline: 3px solid #9ac9a2; outline-offset: 3px; }
+	</style>
+</head>
+<body>
+	<main>
+		<div class="checkmark" aria-hidden="true">✓</div>
+		<h1>Thank you for your order!</h1>
+		<p>Your order has been placed successfully. Keep this order ID for your records.</p>
+		<div class="order-label">Order ID</div>
+		<strong id="order-id" aria-live="polite">—</strong>
+		<nav aria-label="Next steps">
+			<a class="button" href="/">Back to home</a>
+			<a class="button secondary" href="/orders">View orders</a>
+		</nav>
+	</main>
+	<script>
+		const params = new URLSearchParams(window.location.search);
+		const orderId = params.get('uuid') || params.get('orderId') || params.get('order_id');
+		if (orderId) document.getElementById('order-id').textContent = orderId;
+	</script>
+</body>
+</html>
