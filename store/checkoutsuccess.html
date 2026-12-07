@@ -100,7 +100,7 @@
 	</main>
 	<script>
 		const params = new URLSearchParams(window.location.search);
-		const orderId = params.get('uuid') || params.get('orderId') || params.get('order_id');
+		const orderId = params.get('orderID') || params.get('uuid') || params.get('orderId') || params.get('order_id');
 		if (orderId) document.getElementById('order-id').textContent = orderId;
 	</script>
 </body>

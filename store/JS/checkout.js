@@ -27,17 +27,13 @@ async function onApprove(data) {
       }
     }
   );
-  if(error) {
+  if (error) {
     throw error;
   }
   console.log('Capture result:', orderData);
-  if (orderData.success === true) {
-    // Clear the basket after successful payment
-    const { data: clearData, error: clearError } = await window.supabaseClient
-      .from('User Basket')
-      .delete()
-      .eq('user_id', user.user.id);
-    window.location.href = '/checkoutsuccess.html?orderID=' + orderData.id;
+  if (orderData?.success === true) {
+    const orderId = orderData.id || data.orderId;
+    window.location.assign('/checkoutsuccess.html?orderID=' + encodeURIComponent(orderId));
   }
   return orderData;
 }

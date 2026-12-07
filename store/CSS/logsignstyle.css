@@ -31,10 +31,12 @@ body {
     
 }
 #submitDetails {
-    margin-top: 20px;
+    margin-top: 0;
 }
 .logsignButtonRow {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
     gap: 16px;

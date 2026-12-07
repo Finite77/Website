@@ -9,9 +9,10 @@ async function createOrder() {
         }
     }
   );
-
+  console.log('createOrder data:', data);
   if (error) {
     console.error(error);
+    feedbackBox.textContent = 'Error creating order. Stock may be insufficient.';
     throw error;
   };
   console.log(data);
@@ -28,10 +29,14 @@ async function onApprove(data) {
       }
     }
   );
-  if(error) {
+  if (error) {
     throw error;
   }
   console.log('Capture result:', orderData);
+  if (orderData?.success === true) {
+    const orderId = orderData.id || data.orderId;
+    window.location.assign('/checkoutsuccess.html?orderID=' + encodeURIComponent(orderId));
+  }
   return orderData;
 }
 
