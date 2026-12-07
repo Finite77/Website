@@ -1,4 +1,4 @@
-document.getElementById('priceRange').value = 6000;
+document.getElementById('priceRange').value = 20000;
 let pagePrice = Number(document.getElementById('priceRange').value);
 document.getElementById('priceValue').textContent = '£' + pagePrice;
 
