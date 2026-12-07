@@ -33,6 +33,12 @@ body {
 #submitDetails {
     margin-top: 20px;
 }
+.logsignButtonRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
 #logsignbox input {
     width: 90%;
     border: 1px solid black;
@@ -41,6 +47,7 @@ body {
     margin: 20px;
     margin-block: 5px;
 }
+
 #logSignNavButtons {
     position: fixed;
     display: flex;
