@@ -22,7 +22,7 @@ async function onApprove(data) {
   const { data: orderData, error } = await window.supabaseClient.functions.invoke('capture-paypal-order',
     {
       body: {
-          paypalOrderId: data.orderID
+          paypalOrderId: data.orderId
       }
     }
   );
