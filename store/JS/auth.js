@@ -76,14 +76,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const numberRegex = /[0-9]/;
             const symbolRegex = /[!@#$%^&*(),.?":{}|<>]/;
             if (!textRegex.test(password) || !numberRegex.test(password) || !symbolRegex.test(password) || !capsRegex.test(password)) {
-                document.getElementById('feedbackBox').textContent = 'Password must contain at least one letter, one number, and one symbol. Please try again.'
+                document.getElementById('feedbackBox').textContent = 'Password must contain at least one capital letter, one small letter, one number, and one symbol. It must be at least 8 characters long. Please try again.'
                 document.getElementById('passwordInput').style.borderColor = 'red';
                 document.getElementById('confirmPasswordInput').style.borderColor = 'red';
                 return;
             }
         await signUp(username, password);
     });
+    document.getElementById('showPassword').addEventListener('click', () => {
+        const passwordInput = document.getElementById('passwordInput');
+        const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            confirmPasswordInput.type = 'text';
+        } else {
+            passwordInput.type = 'password';
+            confirmPasswordInput.type = 'password';
+        }
 
-    
+    });
     
 });
