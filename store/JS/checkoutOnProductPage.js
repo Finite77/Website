@@ -12,7 +12,7 @@ async function createOrder() {
   console.log('createOrder data:', data);
   if (error) {
     console.error(error);
-    feedbackBox.textContent = 'Error creating order. Stock may be insufficient.';
+    document.getElementById("resultMessage").innerHTML = '<p style="color: red;">Error creating order. Stock may be insufficient.</p>';
     throw error;
   };
   console.log(data);

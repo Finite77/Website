@@ -9,7 +9,7 @@
 			color-scheme: light;
 			font-family: Arial, Helvetica, sans-serif;
 			color: #202820;
-			background: #f6f8f5;
+			background: #ffffff;
 		}
 
 		* { box-sizing: border-box; }
@@ -26,10 +26,10 @@
 			width: min(100%, 620px);
 			padding: clamp(32px, 7vw, 64px);
 			text-align: center;
-			background: #fff;
-			border: 1px solid #e6ebe4;
+			background: #f9f9f9;
+			border: 1px solid black;
 			border-radius: 16px;
-			box-shadow: 0 12px 36px rgb(34 54 34 / 7%);
+			box-shadow: 0 5px 2px 0 rgba(0, 0, 0, 0.2);
 		}
 
 		.checkmark {
@@ -71,16 +71,21 @@
 		.button {
 			min-width: 150px;
 			padding: 13px 20px;
-			border: 1px solid #347542;
+			border: 1px solid white;
 			border-radius: 8px;
-			background: #347542;
+			background: #ffffff;
 			color: #fff;
 			font: inherit;
 			font-weight: 700;
 			text-decoration: none;
-			transition: background-color .15s ease;
+			transition-duration: 200ms;
 		}
-		.button:hover { background: #285d34; }
+		.button:hover { 
+            background: white; 
+            transition-duration: 200ms;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 2px 0 rgba(0, 0, 0, 0.2);
+            cursor: pointer; }
 		.button.secondary { background: #fff; color: #347542; }
 		.button.secondary:hover { background: #f1f7f1; }
 		.button:focus-visible { outline: 3px solid #9ac9a2; outline-offset: 3px; }
@@ -95,7 +100,6 @@
 		<strong id="order-id" aria-live="polite">—</strong>
 		<nav aria-label="Next steps">
 			<a class="button" href="/">Back to home</a>
-			<a class="button secondary" href="/orders">View orders</a>
 		</nav>
 	</main>
 	<script>
