@@ -10,6 +10,30 @@ document.addEventListener('DOMContentLoaded', () => {
     let username;
     let password;
 
+    async function resend(email) {
+        const { data, error } = await window.supabaseClient.auth.resend({
+            type: 'signup',
+            email: email,
+        });
+        return { data, error };
+    };
+
+    let resendEmail = document.createElement('button');
+    resendEmail.id = 'resendEmail';
+    resendEmail.classList.add('hidden');
+    document.getElementById('logsignButtonRow').appendChild(resendEmail);
+    resendEmail.textContent = 'Resend Email';
+    resendEmail.addEventListener('click', async () => {
+        username = document.getElementById('emailInput').value;
+        let { data, error } = await resend(username);
+        if (error) {
+            console.error(error);
+            document.getElementById('feedbackBox').textContent = 'Error sending confirmation email. Please check your email address and try again.'
+        } else {
+            document.getElementById('feedbackBox').textContent = 'Confirmation email sent. Please check your email.'
+        }
+    });
+
     async function signUp(email, password) {
     const { data, error } = await window.supabaseClient.auth.signUp({
         email: email,
@@ -17,8 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
         options: {
         emailRedirectTo: 'http://timicity.co.uk/productslanding.html',
         },  
-    })
+    });
 
+    
     document.getElementById('feedbackBox').textContent = '';
     console.log(data);
     if(data.user) {
@@ -32,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log(error.code);
         if (error.code === 'email_not_confirmed') {
             document.getElementById('feedbackBox').textContent = 'Email has not been confirmed. Please, confirm email to log in.'
+            document.getElementById('resendEmail').classList.remove('hidden');
         } else if (error.code === 'email_rate_limit_exceeded') {
             document.getElementById('feedbackBox').textContent = 'Too many requests from this device in a short time. Try again later.'
         } else if (error.code === 'weak_password') {
@@ -42,8 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error(error);
             document.getElementById('feedbackBox').textContent = 'Error sending confirmation email. Please check your email address and try again.'
             document.getElementById('emailInput').style.borderColor = 'red';
+            document.getElementById('resendEmail').classList.remove('hidden');
         } else {
             document.getElementById('feedbackBox').textContent = 'Yeah idk what happened but there have been some errors.'
+            document.getElementById('resendEmail').classList.remove('hidden');
         }
     } else {
         document.getElementById('feedbackBox').textContent = 'Email sent. Check your email to complete the signup!'
@@ -51,13 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     return error;
     
-    
-    };
+     };
 
     document.getElementById('submitDetails').addEventListener('click', async () => {
         username = document.getElementById('emailInput').value;
         password = document.getElementById('passwordInput').value;
-        passwordCheck = document.getElementById('confirmPasswordInput').value;
+        const passwordCheck = document.getElementById('confirmPasswordInput').value;
 
             if (password.length < 8) {
                 document.getElementById('feedbackBox').textContent = 'Password is too short! Please make it at least 8 characters long.'
@@ -82,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
         await signUp(username, password);
+        
     });
     document.getElementById('showPassword').addEventListener('click', () => {
         const passwordInput = document.getElementById('passwordInput');
