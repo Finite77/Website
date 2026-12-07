@@ -22,25 +22,21 @@ body {
     height: fit-content;
     width: clamp(300px, 30%, 30%);
     padding: 20px;
-    background-color: #b5c4d0;
+    background-color: #f9f9f9;
     border-radius: 20px;
     border: 1px solid black;
-    box-shadow: 0 5px 2px 0 rgba(0, 0, 0, 0.2);
-    
-    
-    
+    box-shadow: 0 5px 2px 0 rgba(0, 0, 0, 0.2);   
+    transition-duration: 200ms;
+}
+
+#logsignbox:hover {
+    width: clamp(300px, 32%, 32%);
+    transition-duration: 200ms;
 }
 #submitDetails {
     margin-top: 0;
 }
-.logsignButtonRow {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-}
+
 #logsignbox input {
     width: 90%;
     border: 1px solid black;
@@ -48,6 +44,21 @@ body {
     border-radius: 10px;
     margin: 20px;
     margin-block: 5px;
+}
+
+.logsignButtonRow {
+    margin: 20px;
+    margin-block: 5px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.logsignButtonRow button {
+    width: 30%;
 }
 
 #logSignNavButtons {

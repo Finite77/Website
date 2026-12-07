@@ -45,6 +45,12 @@ body {
     box-shadow: 0 5px 2px 0 rgba(0, 0, 0, 0.2);
 }
 
+.product:hover {
+    transform: translateY(2px);
+    box-shadow: none;
+    transition-duration: 200ms;
+}
+
 .section1 {
     display: flex;
     flex: 0 0 40%;

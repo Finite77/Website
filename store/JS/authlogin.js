@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         password: password,
     })
     console.log(data); 
-    
+
     if(error) {
         console.log(error);
         console.log(error.code);
@@ -52,9 +52,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const passwordInput = document.getElementById('passwordInput');
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
+            document.getElementById('showPassword').textContent = 'Hide Password';
         } else {
             passwordInput.type = 'password';
+            document.getElementById('showPassword').textContent = 'Show Password';
         }
+    });
+
+    document.getElementById('forgotPassword').addEventListener('click', () => {
+        window.location.href = '/forgotpassword.html';
     });
 
     
