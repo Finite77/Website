@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resendEmail.classList.add('hidden');
     resendEmail.id = 'resendEmail';
     resendEmail.textContent = 'Resend Email';
-    document.querySelector('#logsignButtonRow').appendChild(resendEmail);
+    document.querySelector('.logsignButtonRow').appendChild(resendEmail);
     resendEmail.addEventListener('click', async() => {
         username = document.getElementById('emailInput').value;
         let { data, error } = await resend(username);
