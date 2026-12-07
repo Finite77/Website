@@ -19,6 +19,7 @@ async function createOrder() {
 }
 
 async function onApprove(data) {
+  console.log('onApprove data:', data);
   const { data: orderData, error } = await window.supabaseClient.functions.invoke('capture-paypal-order',
     {
       body: {
