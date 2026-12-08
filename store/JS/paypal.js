@@ -13,7 +13,7 @@ async function onPayPalWebSdkLoaded() {
     
     // Create PayPal SDK instance
     const sdkInstance = await window.paypal.createInstance({
-      clientId: "AWhoSnhKU0PdQ2Rnx09eAYTlbC-wdT4h_fayalqWLaLdvsZyVvLh3W0UFbH9KbYNLK-mds2osy8ybV6G",
+      clientId: "BAAzwMGew1Uf0bGgASem5gNgg4XnAXrn8RMh-pJNQQ4cBFxxeq9C1rRxTOh1TT0gPQNJOcK0Uob_RulmJ8",
       components: ["paypal-payments"],
       pageType: "cart",
       locale: "en-UK",

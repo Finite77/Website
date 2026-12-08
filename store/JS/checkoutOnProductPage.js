@@ -70,7 +70,7 @@ function onError(err) {
 window.onLoad2 = async function() {
   try {
     const sdkInstance = await window.paypal.createInstance({
-      clientId: "AWhoSnhKU0PdQ2Rnx09eAYTlbC-wdT4h_fayalqWLaLdvsZyVvLh3W0UFbH9KbYNLK-mds2osy8ybV6G", // clientId is safe to put in plaintext on the client
+      clientId: "BAAzwMGew1Uf0bGgASem5gNgg4XnAXrn8RMh-pJNQQ4cBFxxeq9C1rRxTOh1TT0gPQNJOcK0Uob_RulmJ8", // clientId is safe to put in plaintext on the client
       components: ["paypal-payments"],
     });
     console.log('stage1diff')
